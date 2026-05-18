@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インターン採用テスト | 海外総代理店チーム</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --ink-mid: #4a4640;
+    --ink-light: #9a9590;
+    --ink-faint: #e8e4de;
+    --paper: #f5f2ec;
+    --paper-white: #fdfbf8;
+    --accent: #c84b2f;
+    --accent-soft: #f0e8e3;
+    --step1: #4a3f7a;
+    --step2: #1d6e56;
+    --step3: #a06520;
+    --step4: #8a3020;
+    --step5: #1a4f8a;
+    --font-serif: 'Noto Serif JP', serif;
+    --font-sans: 'Noto Sans JP', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(245, 242, 236, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--ink-faint);
+  }
+
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-mid);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-mid);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    padding: 8rem 3rem 6rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 2;
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-meta-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+  }
+
+  .hero-meta-val {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .hero-right {
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.03) 39px,
+      rgba(255,255,255,0.03) 40px
+    );
+  }
+
+  .hero-card {
+    position: relative;
+    z-index: 1;
+    border: 0.5px solid rgba(255,255,255,0.12);
+    padding: 2.5rem;
+    max-width: 380px;
+    width: 100%;
+  }
+
+  .hero-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.12);
+  }
+
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.06);
+  }
+
+  .flow-step:last-child { border-bottom: none; }
+
+  .flow-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    min-width: 24px;
+  }
+
+  .flow-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .flow-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+  }
+
+  .flow-text strong {
+    font-weight: 500;
+    color: rgba(255,255,255,0.95);
+  }
+
+  /* SECTION COMMON */
+  section { padding: 7rem 5rem; }
+
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--ink-light);
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 300;
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-lead {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 2;
+    max-width: 600px;
+    margin-bottom: 4rem;
+  }
+
+  /* ABOUT */
+  .about { background: var(--paper-white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--ink-faint);
+    border: 1px solid var(--ink-faint);
+    margin-top: 3rem;
+  }
+
+  .about-item {
+    background: var(--paper-white);
+    padding: 2rem 1.75rem;
+  }
+
+  .about-item-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-light);
+    margin-bottom: 1rem;
+  }
+
+  .about-item-title {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+
+  .about-item-text {
+    font-size: 12px;
+    color: var(--ink-mid);
+    line-height: 1.9;
+  }
+
+  /* STEPS */
+  .steps { background: var(--paper); }
+
+  .step-card {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 0;
+    border: 0.5px solid var(--ink-faint);
+    margin-bottom: -0.5px;
+    background: var(--paper-white);
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .step-card:hover { background: #fefcf9; }
+
+  .step-card-left {
+    padding: 2.5rem 2rem;
+    border-right: 0.5px solid var(--ink-faint);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .step-num-large {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-light);
+  }
+
+  .step-title-large {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .step-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+
+  .step-tag {
+    font-size: 10px;
+    padding: 3px 8px;
+    border: 0.5px solid;
+    letter-spacing: 0.05em;
+  }
+
+  .step-card-right {
+    padding: 2.5rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .q-item {
+    padding: 1rem 0;
+    border-bottom: 0.5px solid var(--ink-faint);
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 0;
+  }
+
+  .q-item:last-child { border-bottom: none; }
+
+  .q-index {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-light);
+    padding-top: 2px;
+  }
+
+  .q-body { }
+
+  .q-main {
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.75;
+    margin-bottom: 4px;
+  }
+
+  .q-note {
+    font-size: 11px;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* EVAL */
+  .eval { background: var(--ink); padding: 7rem 5rem; }
+
+  .eval .section-eyebrow { color: rgba(255,255,255,0.3); }
+  .eval .section-eyebrow::before { background: rgba(255,255,255,0.3); }
+  .eval .section-title { color: rgba(255,255,255,0.9); }
+  .eval .section-lead { color: rgba(255,255,255,0.5); }
+
+  .eval-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid rgba(255,255,255,0.06);
+  }
+
+  .eval-item {
+    background: var(--ink);
+    padding: 2rem 1.5rem;
+  }
+
+  .eval-icon {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    color: rgba(255,255,255,0.15);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .eval-name {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 0.75rem;
+  }
+
+  .eval-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.8;
+  }
+
+  /* CTA */
+  .cta {
+    background: var(--accent-soft);
+    padding: 7rem 5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta .section-eyebrow { justify-content: center; }
+  .cta .section-eyebrow::before { display: none; }
+
+  .cta-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.4;
+    max-width: 600px;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-sub {
+    font-size: 13px;
+    color: var(--ink-mid);
+    margin-bottom: 3rem;
+    line-height: 2;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1rem 2.5rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .cta-btn:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .cta-btn-arrow { font-size: 14px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 2.5rem 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.7s ease 0.1s both; }
+  .hero-title { animation: fadeUp 0.7s ease 0.25s both; }
+  .hero-sub { animation: fadeUp 0.7s ease 0.4s both; }
+  .hero-meta { animation: fadeUp 0.7s ease 0.55s both; }
+  .hero-card { animation: fadeUp 0.7s ease 0.5s both; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 6rem 2rem 3rem; }
+    .hero-right { padding: 3rem 2rem; min-height: 400px; }
+    section { padding: 4rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .step-card { grid-template-columns: 1fr; }
+    .step-card-left { border-right: none; border-bottom: 0.5px solid var(--ink-faint); }
+    .eval-grid { grid-template-columns: 1fr 1fr; }
+    .cta { padding: 5rem 2rem; }
+    footer { padding: 2rem; flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Intern Test 2025</div>
+  <ul class="nav-links">
+    <li><a href="#about">概要</a></li>
+    <li><a href="#steps">課題内容</a></li>
+    <li><a href="#eval">評価基準</a></li>
+    <li><a href="#apply">提出</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0;">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Internship Selection Test</div>
+    <h1 class="hero-title">
+      マーケティング実務を<br>
+      <em>一貫してできるか</em>、<br>
+      試してほしい。
+    </h1>
+    <p class="hero-sub">
+      商品を選ぶところから、市場分析、ターゲット策定、戦術設計、動画企画まで——
+      実際の業務と同じ思考フローを1本のストーリーとして書き切ってください。
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">提出形式</span>
+        <span class="hero-meta-val">Googleフォーム</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">制限時間</span>
+        <span class="hero-meta-val">なし（持ち帰り）</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">設問数</span>
+        <span class="hero-meta-val">全 11 問</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">素材</span>
+        <span class="hero-meta-val">自分が持つ EC 商品 1 点</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-title">課題の全体フロー</div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <span class="flow-num">01</span>
+          <span class="flow-dot" style="background:#a090d0;"></span>
+          <span class="flow-text"><strong>商品選定</strong>・選んだ理由</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">02</span>
+          <span class="flow-dot" style="background:#5dcaa5;"></span>
+          <span class="flow-text"><strong>市場分析</strong>・競合調査</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">03</span>
+          <span class="flow-dot" style="background:#efaf5a;"></span>
+          <span class="flow-text"><strong>N1 策定</strong>（ターゲット人物像）</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">04</span>
+          <span class="flow-dot" style="background:#e07060;"></span>
+          <span class="flow-text"><strong>戦術策定</strong>・メッセージ設計</span>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">05</span>
+          <span class="flow-dot" style="background:#6090d0;"></span>
+          <span class="flow-text"><strong>動画制作</strong>企画</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-eyebrow">About This Test</div>
+  <h2 class="section-title">このテストで何を見るか</h2>
+  <p class="section-lead reveal">
+    マーケティングの「知識」ではなく、「実務と同じ思考フロー」で動けるかを見ます。
+    全問を通じて同じ1商品を軸に答え続けることで、リサーチ→戦略→表現が一貫しているかが自然と浮かび上がります。
+  </p>
+  <div class="about-grid reveal">
+    <div class="about-item">
+      <div class="about-item-num">— 01</div>
+      <div class="about-item-title">知識より思考プロセス</div>
+      <div class="about-item-text">正解は存在しません。分析の筋道が通っているか、なぜその判断をしたかを見ます。</div>
+    </div>
+    <div class="about-item">
+      <div class="about-item-num">— 02</div>
+      <div class="about-item-title">抽象から具体へ落とせるか</div>
+      <div class="about-item-text">戦略的思考を最終的に「30秒の動画」という形まで具体化できるかを問います。</div>
+    </div>
+    <div class="about-item">
+      <div class="about-item-num">— 03</div>
+      <div class="about-item-title">一貫性が命</div>
+      <div class="about-item-text">途中でターゲットがブレたり、商品と戦術がずれていたりすると一目でわかる設計になっています。</div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps" id="steps">
+  <div class="section-eyebrow">Test Contents</div>
+  <h2 class="section-title">課題内容</h2>
+  <p class="section-lead reveal">すべての設問は、Step 1 で選んだ「1つの商品」を軸に進めてください。</p>
+
+  <!-- Step 1 -->
+  <div class="step-card reveal">
+    <div class="step-card-left">
+      <div class="step-num-large">Step 01</div>
+      <div class="step-title-large">商品選定と<br>選んだ理由</div>
+      <div class="step-tags">
+        <span class="step-tag" style="border-color:#a090d0;color:#4a3f7a;">前提設定</span>
+        <span class="step-tag" style="border-color:#a090d0;color:#4a3f7a;">言語化力</span>
+      </div>
+    </div>
+    <div class="step-card-right">
+      <div class="q-item">
+        <span class="q-index">Q 01</span>
+        <div class="q-body">
+          <div class="q-main">今あなたが持っているEC購入品（または普段使いの商品）を1つ選び、商品名・カテゴリ・価格帯を書いてください。</div>
+          <div class="q-note">→ 実在する商品を前提にする。以降の全問はこの商品を軸に進めること</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-index">Q 02</span>
+        <div class="q-body">
+          <div class="q-main">その商品を「売る対象として選んだ理由」をマーケティング視点で説明してください。（例：市場規模、成長性、競合の薄さ、自分が詳しいなど）</div>
+          <div class="q-note">→ 「好きだから」で終わらず、戦略的に選べるか</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step-card reveal">
+    <div class="step-card-left">
+      <div class="step-num-large">Step 02</div>
+      <div class="step-title-large">市場分析・<br>競合調査</div>
+      <div class="step-tags">
+        <span class="step-tag" style="border-color:#5dcaa5;color:#1d6e56;">市場規模感</span>
+        <span class="step-tag" style="border-color:#5dcaa5;color:#1d6e56;">競合ポジション</span>
+        <span class="step-tag" style="border-color:#5dcaa5;color:#1d6e56;">差別化</span>
+      </div>
+    </div>
+    <div class="step-card-right">
+      <div class="q-item">
+        <span class="q-index">Q 03</span>
+        <div class="q-body">
+          <div class="q-main">この商品が属する市場について「どんな人が・なぜ買うのか」「市場は拡大中か縮小中か」を自分の言葉で説明してください。（数字がなくても構わない、感覚値でOK）</div>
+          <div class="q-note">→ 市場を構造で捉えられるか</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-index">Q 04</span>
+        <div class="q-body">
+          <div class="q-main">競合（同じニーズを満たす商品・ブランド）を2〜3つ挙げ、それぞれ「強み・弱み」を1行ずつ書いてください。</div>
+          <div class="q-note">→ 自分の商品の立ち位置を相対的に見られるか</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-index">Q 05</span>
+        <div class="q-body">
+          <div class="q-main">競合と比較したとき、この商品が「勝てるポイント」と「負けているポイント」を正直に書いてください。</div>
+          <div class="q-note">→ 美化せずにポジションを分析できるか</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step-card reveal">
+    <div class="step-card-left">
+      <div class="step-num-large">Step 03</div>
+      <div class="step-title-large">N1 策定<br>（ターゲット人物像）</div>
+      <div class="step-tags">
+        <span class="step-tag" style="border-color:#efaf5a;color:#a06520;">ペルソナ設計</span>
+        <span class="step-tag" style="border-color:#efaf5a;color:#a06520;">インサイト</span>
+        <span class="step-tag" style="border-color:#efaf5a;color:#a06520;">具体性</span>
+      </div>
+    </div>
+    <div class="step-card-right">
+      <div class="q-item">
+        <span class="q-index">Q 06</span>
+        <div class="q-body">
+          <div class="q-main">この商品の「最も購買確度が高い1人」を具体的に描いてください。（年齢・性別・職業・生活スタイル・価値観・どんな悩みを持っているか）架空の人物でOK。</div>
+          <div class="q-note">→ 「20〜30代女性」ではなく、1人の人間として描けるか</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-index">Q 07</span>
+        <div class="q-body">
+          <div class="q-main">そのN1は「なぜ今まで競合を買っていたか（または何も買っていなかったか）」「この商品に出会って何が変わるか」を書いてください。</div>
+          <div class="q-note">→ 購買行動の変化ストーリーを描けるか</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step-card reveal">
+    <div class="step-card-left">
+      <div class="step-num-large">Step 04</div>
+      <div class="step-title-large">戦術策定</div>
+      <div class="step-tags">
+        <span class="step-tag" style="border-color:#e07060;color:#8a3020;">チャネル選択</span>
+        <span class="step-tag" style="border-color:#e07060;color:#8a3020;">コンセプト設計</span>
+      </div>
+    </div>
+    <div class="step-card-right">
+      <div class="q-item">
+        <span class="q-index">Q 08</span>
+        <div class="q-body">
+          <div class="q-main">N1に届けるために「どのSNS・媒体を使うか」理由とともに選んでください。（複数可・優先順位もつけること）</div>
+          <div class="q-note">→ ターゲットとチャネルが紐づいているか</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-index">Q 09</span>
+        <div class="q-body">
+          <div class="q-main">N1に刺さる「キャッチコピー（1行）」と「この商品のコンセプトメッセージ（どんな価値を・誰に・どう届けるかを一言で）」を考えてください。</div>
+          <div class="q-note">→ 言葉の解像度・N1への刺さり方、コンセプトの一貫性</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="step-card reveal">
+    <div class="step-card-left">
+      <div class="step-num-large">Step 05</div>
+      <div class="step-title-large">動画制作<br>企画・制作</div>
+      <div class="step-tags">
+        <span class="step-tag" style="border-color:#6090d0;color:#1a4f8a;">台本企画</span>
+        <span class="step-tag" style="border-color:#6090d0;color:#1a4f8a;">映像撮影</span>
+        <span class="step-tag" style="border-color:#6090d0;color:#1a4f8a;">編集・提出</span>
+      </div>
+    </div>
+    <div class="step-card-right">
+      <div class="q-item">
+        <span class="q-index">Q 10</span>
+        <div class="q-body">
+          <div class="q-main">台本をもとに実際に撮影・編集し、30秒以内の動画を制作してください。今手元にある素材（商品・スマホ・身の回りの環境）で構いません。クオリティより「企画の意図が伝わるか」を重視します。</div>
+          <div class="q-note">→ 企画を実際に形にできるか・実行力と現場対応力</div>
+        </div>
+      </div>
+      <div class="q-item">
+        <span class="q-index">Q 11</span>
+        <div class="q-body">
+          <div class="q-main">完成した動画ファイル（またはリンク）を提出してください。あわせて「工夫した点」と「もっとこうしたかった点」を1〜2行ずつ書いてください。</div>
+          <div class="q-note">→ 自分のアウトプットを客観視できるか・改善思考の素地</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVAL -->
+<section class="eval" id="eval">
+  <div class="section-eyebrow">Evaluation Criteria</div>
+  <h2 class="section-title" style="color:rgba(255,255,255,0.9);">採点の視点</h2>
+  <p class="section-lead reveal">知識量より「実務と同じ思考の流れ」を重視します。5つの軸で総合的に評価します。</p>
+  <div class="eval-grid reveal">
+    <div class="eval-item">
+      <div class="eval-icon">01</div>
+      <div class="eval-name">一貫性</div>
+      <div class="eval-desc">Step 1〜5 が論理的につながっているか。途中でターゲットや方針がブレていないか。</div>
+    </div>
+    <div class="eval-item">
+      <div class="eval-icon">02</div>
+      <div class="eval-name">具体性</div>
+      <div class="eval-desc">抽象で逃げず「1人・1本・1行」で答えられるか。曖昧なままで終わっていないか。</div>
+    </div>
+    <div class="eval-item">
+      <div class="eval-icon">03</div>
+      <div class="eval-name">ターゲット思考</div>
+      <div class="eval-desc">全問を通じてN1が判断の軸になっているか。「誰に」が常に起点になっているか。</div>
+    </div>
+    <div class="eval-item">
+      <div class="eval-icon">04</div>
+      <div class="eval-name">実行力</div>
+      <div class="eval-desc">台本を実際に形にできるか。手元の素材で動ける現場対応力があるか。</div>
+    </div>
+    <div class="eval-item">
+      <div class="eval-icon">05</div>
+      <div class="eval-name">クリエイティブ力</div>
+      <div class="eval-desc">動画企画に独自の発想・熱量があるか。文章から興味と意欲が伝わるか。</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="apply">
+  <div class="section-eyebrow">Apply</div>
+  <h2 class="cta-title">準備ができたら、<br>フォームから提出してください。</h2>
+  <p class="cta-sub">
+    締め切りまでに、Googleフォームへ回答を入力・送信してください。<br>
+    提出後の修正は受け付けられませんので、見直しを行ってから送信してください。
+  </p>
+  <a href="#" class="cta-btn">
+    Googleフォームへ進む
+    <span class="cta-btn-arrow">→</span>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Intern Test 2025 — Overseas General Agency Team</div>
+  <div class="footer-note">© 2025 All rights reserved.</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
